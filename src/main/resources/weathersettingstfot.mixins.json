@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "fr.tfot.weather.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "weathersettingstfot.refmap.json",
+  "mixins": ["ServerLevelWeatherMixin"],
+  "injectors": {"defaultRequire": 1}
+}

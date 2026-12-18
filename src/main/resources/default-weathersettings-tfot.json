@@ -1,0 +1,46 @@
+{
+  "sourceDimension": "minecraft:overworld",
+  "synchronizedDimensions": [
+    "thefortressofthievesnew:equipage_islands",
+    "thefortressofthievesnew:quest_world",
+    "thefortressofthievesnew:zone_test"
+  ],
+  "clearDimensions": [
+    "thefortressofthievesnew:spawn_tuto",
+    "thefortressofthievesnew:monde_des_morts",
+    "minecraft:the_nether",
+    "minecraft:the_end"
+  ],
+  "enableWeatherSchedule": true,
+  "skipWeatherOnSleep": {
+    "skipWeatherOnSleep": false
+  },
+  "clearWeatherCommand": {
+    "clearWeatherCommand": "weather clear"
+  },
+  "weatherEntries": {
+    "weatherEntries": [
+      {
+        "world": "minecraft:overworld",
+        "rain": {
+          "command": "weather rain",
+          "weight": 50,
+          "duration": 480,
+          "clearDuration": 7200
+        },
+        "thunder": {
+          "command": "weather thunder",
+          "weight": 35,
+          "duration": 480,
+          "clearDuration": 7200
+        },
+        "calm_sea": {
+          "command": "oceanphysics sea calm_weather",
+          "weight": 15,
+          "duration": 900,
+          "clearDuration": 1800
+        }
+      }
+    ]
+  }
+}
