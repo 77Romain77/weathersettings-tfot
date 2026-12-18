@@ -1,7 +1,7 @@
 # Weather Settings TFOT
 
 Original Forge 1.20.1 server-only weather controller for The Fortress of Thieves.
-Version: **1.0.0**. Intended for Forge/Mohist. Clients do not install this mod.
+Version: **1.0.1**. Intended for Forge/Mohist. Clients do not install this mod.
 No Cupboard dependency. This is a replacement, not a patch of the previous
 Weather Settings mod.
 
@@ -9,7 +9,7 @@ Weather Settings mod.
 
 1. Stop the server and back up your existing config.
 2. Remove `weathersettings-1.20.1-2.1.jar` (do not run both weather controllers).
-3. Put the newly built `weathersettings-tfot-1.20.1-1.0.0.jar` in the server's
+3. Put the newly built `weathersettings-tfot-1.20.1-1.0.1.jar` in the server's
    `mods` directory. No change to clients is required.
 4. Copy [config/weathersettings-tfot.json](config/weathersettings-tfot.json)
    to the server's `config` directory, or start the server once to generate the
@@ -67,6 +67,15 @@ random weather is wanted. Sleeping does not skip scheduled weather by default.
 
 ## Commands
 
+Vanilla `/weather clear`, `/weather rain` and `/weather thunder` work from the
+source and from any synchronized dimension. The actual vanilla command handler
+targets the configured source in SYNC worlds, including when invoked through
+`/minecraft:weather` or `/execute in ... run weather`. Permissions, optional
+durations, and the automatic schedule are unchanged. Commands directly targeting
+a CLEAR world are rejected without changing shared weather; UNMANAGED worlds
+retain vanilla behavior. If a Bukkit plugin replaces `/weather`, use the
+namespaced vanilla command `/minecraft:weather` instead.
+
 - `/tfotweather status`: report modes, actual rain/thunder strengths, flags and
   scheduler phase/remaining time.
 - `/tfotweather resync`: send current full weather to all managed players.
@@ -86,8 +95,11 @@ presence; managed worlds send updates only when intensities change.
 - In the Overworld, use `/minecraft:weather rain`; wait until rain is visible.
 - Visit the synchronized worlds, then spawn_tuto and monde_des_morts, then return.
 - Disconnect/reconnect while it rains; the correct weather must be visible.
-- Use `/minecraft:weather clear` and `/minecraft:weather thunder` from the source
-  and verify all modes. Try with a vanilla Forge client without Particle Rain.
+- Use `/weather clear`, `/weather rain`, and `/weather thunder` from each SYNC
+  world and verify the source and all destinations follow. Confirm CLEAR worlds
+  reject these commands without affecting the source, and test `/minecraft:weather`
+  and `/execute in ... run minecraft:weather` as well. Try with a vanilla Forge
+  client without Particle Rain.
 - Verify that the OceanPhysics event still works when selected. The custom
   command's own behavior is outside this controller.
 - Verify the custom dimension IDs when running on Mohist. The Forge build and

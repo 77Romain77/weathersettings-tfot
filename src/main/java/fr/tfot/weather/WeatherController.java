@@ -75,6 +75,12 @@ public final class WeatherController {
 
     public boolean owns(MinecraftServer candidate) { return server == candidate; }
     public WeatherConfig.Mode mode(ServerLevel level) { return config.mode(dimension(level)); }
+    public ServerLevel weatherCommandTarget(ServerLevel level) {
+        String target = config.weatherCommandTarget(dimension(level));
+        if (target == null) return null;
+        return target.equals(dimension(level)) ? level : source();
+    }
+
     public boolean suppressesCycle(ServerLevel level) {
         WeatherConfig.Mode mode = mode(level);
         return owns(level.getServer()) && (mode == WeatherConfig.Mode.SYNC || mode == WeatherConfig.Mode.CLEAR) && source() != null;

@@ -35,6 +35,11 @@ public final class WeatherMod {
         return current != null && current.suppressesCycle(level);
     }
 
+    public static ServerLevel weatherCommandTarget(ServerLevel level) {
+        WeatherController current = controller;
+        return current != null && current.owns(level.getServer()) ? current.weatherCommandTarget(level) : level;
+    }
+
     private static Path file() { return FMLPaths.CONFIGDIR.get().resolve("weathersettings-tfot.json"); }
 
     private static boolean load(MinecraftServer server) {

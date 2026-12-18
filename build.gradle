@@ -1,7 +1,7 @@
 plugins {
     id 'net.neoforged.moddev.legacyforge' version '2.0.148'
 }
-version = '1.0.0'
+version = '1.0.1'
 group = 'fr.tfot.weather'
 base {
     archivesName = 'weathersettings-tfot-1.20.1'

@@ -4,6 +4,6 @@
   "package": "fr.tfot.weather.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "weathersettingstfot.refmap.json",
-  "mixins": ["ServerLevelWeatherMixin"],
+  "mixins": ["ServerLevelWeatherMixin", "WeatherCommandMixin"],
   "injectors": {"defaultRequire": 1}
 }

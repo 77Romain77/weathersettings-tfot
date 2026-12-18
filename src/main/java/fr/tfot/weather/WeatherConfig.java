@@ -42,6 +42,15 @@ public record WeatherConfig(
         return Mode.UNMANAGED;
     }
 
+    /** The vanilla weather command's effective world, or null for a forced-clear world. */
+    public String weatherCommandTarget(String dimension) {
+        return switch (mode(dimension)) {
+            case SYNC -> sourceDimension;
+            case CLEAR -> null;
+            default -> dimension;
+        };
+    }
+
     public static WeatherConfig load(Path file) throws IOException {
         if (Files.notExists(file)) {
             Files.createDirectories(file.getParent());

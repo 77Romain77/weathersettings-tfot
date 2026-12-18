@@ -59,6 +59,35 @@ class WeatherConfigTest {
     }
 
     @Test
+    void vanillaWeatherCommandsTargetSourceOnlyForSyncedWorlds() {
+        var config = WeatherConfig.parse(defaults());
+        assertEquals("minecraft:overworld", config.weatherCommandTarget("minecraft:overworld"));
+        for (String id : new String[]{"equipage_islands", "quest_world", "zone_test"}) {
+            assertEquals("minecraft:overworld", config.weatherCommandTarget("thefortressofthievesnew:" + id));
+        }
+        for (String id : new String[]{"spawn_tuto", "monde_des_morts"}) {
+            assertNull(config.weatherCommandTarget("thefortressofthievesnew:" + id));
+        }
+        assertNull(config.weatherCommandTarget("minecraft:the_nether"));
+        assertNull(config.weatherCommandTarget("minecraft:the_end"));
+        assertEquals("other:unknown", config.weatherCommandTarget("other:unknown"));
+    }
+
+    @Test
+    void weatherCommandTargetsHonorCustomSourceAndWildcardExclusions() {
+        var json = defaults();
+        json.addProperty("sourceDimension", "example:master");
+        json.getAsJsonObject("weatherEntries").getAsJsonArray("weatherEntries").get(0)
+                .getAsJsonObject().addProperty("world", "example:master");
+        json.getAsJsonArray("synchronizedDimensions").add("*");
+        var config = WeatherConfig.parse(json);
+        assertEquals("example:master", config.weatherCommandTarget("example:master"));
+        assertEquals("example:master", config.weatherCommandTarget("minecraft:overworld"));
+        assertEquals("example:master", config.weatherCommandTarget("example:other"));
+        assertNull(config.weatherCommandTarget("thefortressofthievesnew:spawn_tuto"));
+    }
+
+    @Test
     void sourceCannotBeExcluded() {
         var json = defaults();
         json.getAsJsonArray("clearDimensions").add("minecraft:overworld");
