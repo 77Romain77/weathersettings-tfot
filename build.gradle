@@ -37,6 +37,7 @@ mixin {
 }
 dependencies {
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    testImplementation 'com.google.code.gson:gson:2.10.1'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
